@@ -1,0 +1,11 @@
+return {
+  "alienman5k/jdecomp.nvim",
+  opts = {
+    decompiler = "fernflower", -- cfr, procyon, fernflower
+    provider = {
+      fernflower = {
+        jar = "/usr/bin/fernflower",
+      },
+    },
+  },
+}

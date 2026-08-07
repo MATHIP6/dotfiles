@@ -7,7 +7,7 @@
 }
 
 window#waybar {
-    background-color: rgba(0,0,0,.4);
+    background-color: rgba(0,0,0,.1);
     color: #ffffff;
     transition-property: background-color;
     transition-duration: .5s;
@@ -17,27 +17,8 @@ window#waybar.hidden {
     opacity: 0.2;
 }
 
-/*
-window#waybar.empty {
-    background-color: transparent;
-}
-window#waybar.solo {
-    background-color: #FFFFFF;
-}
-*/
-
-/* window#waybar.termite { */
-/*     background-color: #3F3F3F; */
-/* } */
-/**/
-/* window#waybar.chromium { */
-/*     background-color: #000000; */
-/*     border: none; */
-/* } */
-
 button {
     /* Use box-shadow instead of border so the text isn't offset */
-    box-shadow: inset 0 -3px transparent;
     /* Avoid rounded borders under each button name */
     border: none;
     border-radius: 0;
@@ -46,7 +27,6 @@ button {
 /* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
     background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
     color: rgba(255,255,255,.8);
 }
 
@@ -55,19 +35,26 @@ button:hover {
     background-color: #a37800;
 }
 
+#workspaces {
+    border-radius: 25px;
+    border: solid 2px;
+    border-color: @on_primary_container;
+}
+
 #workspaces button {
-    padding: 0 5px;
-    background-color: transparent;
-    color: rgba(255,255,255,.6);
+    padding: 0 15px;
+    margin: 5px;
+    color: @on_secondary_fixed_variant;
+    border-radius: 25px;
 }
 
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
+    background-color: @inverse_primary;
+    color: @background;
 }
 
 #workspaces button.focused, #workspaces button.active {
-    box-shadow: inset 0 -3px #ffffff;
-    color: #ffffff;
+    color: @on_primary_container;
 }
 
 #workspaces button.urgent {
@@ -96,10 +83,9 @@ button:hover {
 #scratchpad,
 #power-profiles-daemon,
 #mpd {
-    margin: 3px;
+    margin: 5 0px;
     padding: 0 10px;
-    background-color: @background;
-    border: solid 2px;
+    border-radius: 25px;
 }
 
 #window,
@@ -112,29 +98,29 @@ button:hover {
 .modules-left > widget:first-child > #workspaces {
     margin-top: 2px;
     margin-bottom: 2px;
-    background-color: #000000;
-    border: solid 2px;
-
+    background-color: @background;
 }
 
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
+.modules-right {
+    margin-right: 10px;
+    margin-top: 2px;
+    border-radius: 25px;
+    border: solid 2px;
+    border-color: @on_primary_container;
+    background-color: @background;
 }
 
 #clock {
-    border: 2pt solid #458588;
-    color: #458588;
+    color: @on_primary_container;
 }
 
 #battery {
-    border: 2pt solid #f6c657;
     color: #f6c657;
 }
 
 #battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #26A65B;
+    color: #26A65B;
+    /* background-color: #26A65B; */
 }
 
 @keyframes blink {
@@ -179,26 +165,23 @@ label:focus {
 }
 
 #cpu {
-    border: 2pt solid #e78a4e;
     color: #e78a4e;
 }
 
 #memory {
-    border: 2pt solid #d8a657;
     color: #d8a657;
 }
 
 #network {
-    border: 2pt solid #ea6962;
     color: #ea6962;
 }
 
 #network.disconnected {
-    background-color: #f53c3c;
+    color: @on_error_container;
+    background-color: @on_error;
 }
 
 #pulseaudio {
-    border: 2pt solid #d3869b;
     color: #d3869b;
 }
 
@@ -277,9 +260,6 @@ label:focus {
     background: rgba(0, 0, 0, 0.2);
 }
 
-#scratchpad.empty {
-	background-color: transparent;
-}
 
 #privacy {
     padding: 0;

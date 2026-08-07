@@ -3,10 +3,6 @@ command = "awww"
 arguments = ["img", "--transition-type", "center"]
 set = true
 
-[templates.nvim]
-input_path = '~/.config/matugen/templates/nvim-colors.vim'
-output_path = '~/.config/nvim/colors/matugen.vim'
-post_hook = 'pkill -SIGUSR1 nvim'
 
 [templates.btop]
 input_path = '~/.config/matugen/templates/btop.theme'
@@ -57,3 +53,8 @@ output_path = '~/.config/gtk-4.0/gtk.css'
 [templates.opencode]
 input_path = '~/.config/matugen/templates/opencode-colors.json'
 output_path = '~/.config/opencode/themes/matugen.json'
+
+[templates.cava]
+input_path = '~/.config/matugen/templates/cava-colors.ini'
+output_path = '~/.config/cava/themes/colors.ini'
+post_hook = 'pkill -USR1 cava'
